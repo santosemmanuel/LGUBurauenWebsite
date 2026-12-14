@@ -14,4 +14,186 @@
  */
 
 
- /** Your style here **/ 
+/** Your style here **/
+
+body,
+button,
+input,
+select,
+textarea {
+	font-family: "Gilroy", Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: "Gilroy", Arial, sans-serif;
+}
+
+/* Reference-inspired masthead and navigation */
+.container-masthead {
+	margin-top: 0;
+	background: #fff;
+	background-size: cover;
+	background-repeat: no-repeat;
+	border-top: 4px solid #20385f;
+	border-bottom: 1px solid #e2e6eb;
+}
+
+.container-masthead,
+.container-masthead a,
+.container-masthead h1.logo a {
+	color: #fff;
+}
+
+.container-masthead #pst-container,
+.container-masthead #pst-container a {
+	color: #fff !important;
+}
+
+.container-masthead .logo,
+.container-masthead .ear-content {
+	margin-top: 14px;
+	margin-bottom: 14px;
+}
+
+.container-masthead .ear-content {
+	text-align: right;
+}
+
+.container-masthead .ear-content img {
+	max-height: 58px;
+	width: auto;
+}
+
+#main-nav {
+	position: relative;
+	top: auto;
+	left: auto;
+	background: #f7f8fa;
+	border-bottom: 1px solid #dfe4ea;
+	box-shadow: none;
+}
+
+#main-nav .large-12.columns {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+#main-nav .top-bar-left,
+#main-nav .top-bar-right,
+#main-nav .top-bar-left > ul,
+#main-nav .top-bar-right > ul {
+	background: transparent;
+}
+
+#main-nav li:not(.has-form) a:not(.button),
+#main-nav li.active:not(.has-form) a:not(.button) {
+	color: #20385f;
+	font-family: "Gilroy", Arial, sans-serif;
+	font-size: 0.82rem;
+	font-weight: 700;
+	line-height: 60px;
+	padding-right: 12px;
+	padding-left: 12px;
+}
+
+#main-nav .name a {
+	font-family: "Gilroy", Arial, sans-serif !important;
+}
+
+#main-nav ul li:hover:not(.has-form) > a,
+#main-nav .dropdown li:not(.has-form) a:not(.button):hover,
+#main-nav .dropdown li:not(.has-form):hover > a:not(.button) {
+	background: #e8edf3;
+	color: #142a4a;
+}
+
+@media screen and (max-width: 63.9375em) {
+	.container-masthead {
+		margin-top: 0;
+	}
+
+	.container-masthead .ear-content {
+		text-align: left;
+	}
+
+	#main-nav .large-12.columns {
+		display: block;
+	}
+}
+
+#footer {
+	background-color: #007a55 !important;
+	border-top: 0;
+	color: #fff;
+}
+
+#footer a,
+#footer h1,
+#footer h2,
+#footer h3,
+#footer h4,
+#footer h5,
+#footer h6,
+#footer p,
+#footer li {
+	color: #fff;
+}
+
+#gwt-standard-footer {
+	background: #007a55;
+	color: #fff;
+	padding: 28px 0 20px;
+}
+
+#gwt-standard-footer h3,
+#gwt-standard-footer p,
+#gwt-standard-footer li,
+#gwt-standard-footer a {
+	color: #fff;
+}
+
+#gwt-standard-footer h3 {
+	font-size: 0.9rem;
+	margin-bottom: 0.75rem;
+}
+
+#gwt-standard-footer .republic-footer-brand {
+	align-items: flex-start;
+	display: flex;
+	gap: 20px;
+}
+
+#gwt-standard-footer .republic-footer-brand img {
+	flex: 0 0 110px;
+	height: auto;
+	max-width: 35%;
+}
+
+#gwt-standard-footer ul {
+	list-style: none;
+	margin-left: 0;
+}
+
+#gwt-standard-footer a:hover,
+#gwt-standard-footer a:focus {
+	color: #fff;
+	text-decoration: underline;
+}
+
+.site-copyright {
+	background: #006045;
+	color: #fff;
+	padding: 12px 0;
+	text-align: center;
+}
+
+.site-copyright p {
+	color: #fff;
+	margin: 0;
+}

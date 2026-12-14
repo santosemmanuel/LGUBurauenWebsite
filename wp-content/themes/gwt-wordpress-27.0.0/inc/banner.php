@@ -28,7 +28,7 @@ if(!is_home()){
 }
 ?>		
 				<!-- banner -->
-<div class="container-banner <?php echo $container_class; ?>">
+<!-- <div class="container-banner <?php echo $container_class; ?>">
 	<?php govph_displayoptions( 'govph_slider_start' ); ?>
 	<?php if (is_home()): ?>
 		<?php if($banner_slider = efs_get_slider()): ?>
@@ -127,7 +127,7 @@ if(!is_home()){
 	<?php endif ?>
 
 	<?php govph_displayoptions( 'govph_slider_end' ); ?>
-</div>
+</div> -->
 
 <div id="auxiliary" class="show-for-large">
 	<div class="row">

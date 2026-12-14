@@ -14,7 +14,24 @@ function gwt_wp_scripts() {
 	// Add Genericons, used in the main stylesheet.
 	wp_enqueue_style( 'genericons', get_template_directory_uri() . '/genericons/genericons.css', [], '3.4.1' );
 	wp_enqueue_style( 'gwt_wp-style', get_template_directory_uri() . '/theme.css', [], '20160530' );
-	wp_enqueue_style( 'gwt_wp-user-style', get_stylesheet_uri(), [], '20160530' );
+	wp_enqueue_style( 'gwt_wp-user-style', get_stylesheet_uri(), [], filemtime( get_stylesheet_directory() . '/style.css' ) );
+
+	$font_base_url = trailingslashit( wp_upload_dir()['baseurl'] ) . 'fonts/';
+	$gilroy_faces = [
+		'Gilroy-Regular.ttf' => [400, 'normal'],
+		'Gilroy-RegularItalic.ttf' => [400, 'italic'],
+		'Gilroy-Medium.ttf' => [500, 'normal'],
+		'Gilroy-SemiBold.ttf' => [600, 'normal'],
+		'Gilroy-SemiBoldItalic.ttf' => [600, 'italic'],
+		'Gilroy-Bold.ttf' => [700, 'normal'],
+		'Gilroy-BoldItalic.ttf' => [700, 'italic'],
+		'Gilroy-ExtraBold.ttf' => [800, 'normal'],
+	];
+	$gilroy_css = '';
+	foreach ( $gilroy_faces as $font_file => $font_style ) {
+		$gilroy_css .= "@font-face{font-family:'Gilroy';src:url('" . esc_url( $font_base_url . $font_file ) . "') format('truetype');font-weight:" . $font_style[0] . ';font-style:' . $font_style[1] . ';font-display:swap;}';
+	}
+	wp_add_inline_style( 'gwt_wp-user-style', $gilroy_css );
 		
 	/** js **/
 	//Upgraded JQuery

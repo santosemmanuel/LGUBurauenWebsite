@@ -67,6 +67,33 @@
 		#footer {
 			<?php govph_displayoptions( 'govph_custom_footer_background_color' ); ?>
 		}
+
+		.hero-slider-wrapper {
+		position: relative;
+		width: 100%;
+		}
+
+		.hero-overlay-content {
+		position: absolute;
+		top: 50%;
+		left: 34%;
+		transform: translate(-50%, -50%);
+		z-index: 10;
+		text-align: left;
+		color: #ffffff;
+		pointer-events: none; /* Allows swiping/dragging the slider behind the text */
+		}
+
+		.hero-btn {
+		display: inline-block;
+		margin-top: 15px;
+		padding: 12px 24px;
+		background-color: #009966;
+		color: #ffffff;
+		text-decoration: none;
+		border-radius: 4px;
+		pointer-events: auto; /* Re-enables clicking on the button */
+		}
 	</style>
 	<script type="text/javascript" language="javascript">
 		var template_directory = '<?php echo get_template_directory_uri() ?>';
@@ -162,62 +189,6 @@ Press esc, or click the close the button to close this dialog box.
 			</ul>
 		</nav>
 
-		<!-- "main-nav" top-bar menu for 'medium' and up -->
-		<div id="main-nav">
-			<div class="row">
-				<div class="large-12 columns">
-					<nav class="top-bar-left">
-						<ul class="dropdown menu" data-dropdown-menu>
-							<li class="name"><a href="http://www.gov.ph">GOVPH</a></li>
-							<?php wp_nav_menu( ['theme_location'  => 'topbar_left', 'items_wrap' => '%3$s', 'container' => false, 'fallback_cb' => false, 'walker' => new Topbar_Nav_Menu()]); ?>
-						</ul>
-					</nav>
-
-					<nav class="top-bar-right">
-						<ul class="dropdown menu" data-dropdown-menu>
-							<?php wp_nav_menu( ['theme_location'  => 'topbar_right', 'items_wrap' => '%3$s', 'container' => false, 'fallback_cb' => false, 'walker' => new Topbar_Nav_Menu()]); ?>
-							<?php if(govph_displayoptions( 'govph_disable_search' )): ?>
-							<li class="search right"><?php get_search_form(); ?></li>
-							<?php endif ?>
-							<li>
-								<button id="accessibility-button" class="button" type="button">
-									<span class="show-for-sr">Accessibility Button</span>
-									<i class="fa fa-universal-access fa-2x" aria-hidden="true"></i>
-								</button>
-
-								<ul class="menu" style="min-width:inherit;">
-									<li>
-										<a href="#" id="accessibility-statement" title="Accessibility Statement" class="toggle-statement" data-toggle="a11y-modal">
-											<span class="show-for-sr">Accessibility Statement</span>
-											<i class="fa fa-file-text-o fa-2x"></i>
-										</a>
-									</li>
-									<li>
-										<a href="#" id="accessibility-contrast" title="Toggle High Contrast" class="toggle-contrast">
-											<span class="show-for-sr">High Contrast</span>
-											<i class="fa fa-low-vision fa-2x"></i>
-										</a>
-									</li>
-									<li>
-										<a href="#" id="accessibility-skip-content" title="Skip to Content">
-											<span class="show-for-sr">Skip to Content</span>
-											<i class="fa fa-arrow-circle-o-down fa-2x"></i>
-										</a>
-									</li>
-									<li>
-										<a href="#" id="accessibility-skip-footer" title="Skip to Footer">
-											<span class="show-for-sr">Skip to Footer</span>
-											<i class="fa fa-chevron-down fa-2x"></i>
-										</a>
-									</li>
-								</ul>
-							</li>
-						</ul>
-					</nav>
-				</div>
-			</div>
-		</div>
-
 		<!-- original content goes in this container -->
 		<div class="off-canvas-content" data-off-canvas-content>
 			<?php
@@ -240,13 +211,14 @@ Press esc, or click the close the button to close this dialog box.
 			?>
 
 			<!-- masthead -->
-			<header class="container-masthead">
+			<header class="container-masthead" style="background-image: url('<?php echo esc_url( trailingslashit( wp_upload_dir()['baseurl'] ) . '2026/12/header_background.jpeg' ); ?>'); background-position: center;">
 				<div class="row">
 					<div class="<?php echo $name_slogan_class ?> columns">
 						<h1 class="logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>" rel="home"><?php govph_displayoptions( 'govph_logo' ); ?></a></h1>
 					</div>
 
 					<?php if(is_active_sidebar('ear-content-1')): ?>
+						a
 						<div class="<?php echo $ear_content_class ?> columns">
 							<?php do_action( 'before_sidebar' ); ?>
 							<?php dynamic_sidebar( 'ear-content-1' ) ?>
@@ -262,3 +234,62 @@ Press esc, or click the close the button to close this dialog box.
 				</div>
 			</header>
 			<!-- masthead -->
+
+			<!-- "main-nav" top-bar menu for 'medium' and up -->
+			<div id="main-nav">
+				<div class="row">
+					<div class="large-12 columns">
+						<nav class="top-bar-left">
+							<ul class="dropdown menu" data-dropdown-menu>
+								<?php if ( has_nav_menu( 'topbar_left' ) ) : ?>
+									<?php wp_nav_menu( ['theme_location'  => 'topbar_left', 'items_wrap' => '%3$s', 'container' => false, 'fallback_cb' => false, 'walker' => new Topbar_Nav_Menu()]); ?>
+								<?php else : ?>
+									<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
+								<?php endif; ?>
+							</ul>
+						</nav>
+
+						<nav class="top-bar-right">
+							<ul class="dropdown menu" data-dropdown-menu>
+								<?php wp_nav_menu( ['theme_location'  => 'topbar_right', 'items_wrap' => '%3$s', 'container' => false, 'fallback_cb' => false, 'walker' => new Topbar_Nav_Menu()]); ?>
+								<?php if(govph_displayoptions( 'govph_disable_search' )): ?>
+								<li class="search right"><?php get_search_form(); ?></li>
+								<?php endif ?>
+								<li>
+									<button id="accessibility-button" class="button" type="button">
+										<span class="show-for-sr">Accessibility Button</span>
+										<i class="fa fa-universal-access fa-2x" aria-hidden="true"></i>
+									</button>
+
+									<ul class="menu" style="min-width:inherit;">
+										<li>
+											<a href="#" id="accessibility-statement" title="Accessibility Statement" class="toggle-statement" data-toggle="a11y-modal">
+												<span class="show-for-sr">Accessibility Statement</span>
+												<i class="fa fa-file-text-o fa-2x"></i>
+											</a>
+										</li>
+										<li>
+											<a href="#" id="accessibility-contrast" title="Toggle High Contrast" class="toggle-contrast">
+												<span class="show-for-sr">High Contrast</span>
+												<i class="fa fa-low-vision fa-2x"></i>
+											</a>
+										</li>
+										<li>
+											<a href="#" id="accessibility-skip-content" title="Skip to Content">
+												<span class="show-for-sr">Skip to Content</span>
+												<i class="fa fa-arrow-circle-o-down fa-2x"></i>
+											</a>
+										</li>
+										<li>
+											<a href="#" id="accessibility-skip-footer" title="Skip to Footer">
+												<span class="show-for-sr">Skip to Footer</span>
+												<i class="fa fa-chevron-down fa-2x"></i>
+											</a>
+										</li>
+									</ul>
+								</li>
+							</ul>
+						</nav>
+					</div>
+				</div>
+			</div>

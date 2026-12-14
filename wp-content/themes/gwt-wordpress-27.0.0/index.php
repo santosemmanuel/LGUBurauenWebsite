@@ -15,8 +15,19 @@
 get_header(); 
 include_once('inc/banner.php');
 ?>
-		<?php govph_displayoptions( 'govph_panel_top' ); ?>
+		<div class="hero-slider-wrapper">
+  <!-- Your Smart Slider 3 Shortcode -->
+  <?php echo do_shortcode('[smartslider3 slider="2"]'); ?>
 
+  <!-- Steady Overlay Content -->
+  <div class="hero-overlay-content">
+    <h1 style="font-size: 80px;">Burauen, Leyte</h1>
+    <p style="font-size: 24px;">Welcome to the Official Website of Naturally Cool <br> Burauen, Leyte</p>
+    <a href="/your-link" class="hero-btn">Learn More</a>
+  </div>
+</div>
+		
+		<?php govph_displayoptions( 'govph_panel_top' ); ?>
 		<div class="container-main" role="document">
 			<div id="main-content" class="row">
 				<div id="content" class="<?php govph_displayoptions( 'govph_content_position' ); ?>columns" role="main">
@@ -38,7 +49,7 @@ include_once('inc/banner.php');
 						else :
 							get_template_part( 'no-results', 'index' ); 
 						endif; ?>
-				</div><!-- end content -->
+				</div>end content
 				   
 				<?php 
 				if(is_active_sidebar('left-sidebar')){
