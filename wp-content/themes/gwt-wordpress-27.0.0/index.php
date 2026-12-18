@@ -15,7 +15,7 @@
 get_header(); 
 include_once('inc/banner.php');
 ?>
-		<div class="hero-slider-wrapper">
+<div class="hero-slider-wrapper">
   <!-- Your Smart Slider 3 Shortcode -->
   <?php echo do_shortcode('[smartslider3 slider="2"]'); ?>
 

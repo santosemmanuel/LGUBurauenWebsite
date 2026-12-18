@@ -100,6 +100,12 @@ function gwt_wp_setup() {
 		}
 
 		function start_el( &$output, $item, $depth = 0, $args = [], $id = 0 ) {
+			$args = (object) wp_parse_args( $args, [
+				'before' => '',
+				'link_before' => '',
+				'link_after' => '',
+				'after' => '',
+			] );
 			$indent = ( $depth ) ? str_repeat( "\t", $depth ) : '';
 			$class_names = $value = '';
 			$classes = empty( $item->classes ) ? [] : (array) $item->classes;
@@ -148,6 +154,12 @@ function gwt_wp_setup() {
 		}
 
 		function start_el( &$output, $item, $depth = 0, $args = [], $id = 0 ) {
+			$args = (object) wp_parse_args( $args, [
+				'before' => '',
+				'link_before' => '',
+				'link_after' => '',
+				'after' => '',
+			] );
 			$indent = ( $depth ) ? str_repeat( "\t", $depth ) : '';
 			$class_names = $value = '';
 			$classes = empty( $item->classes ) ? [] : (array) $item->classes;

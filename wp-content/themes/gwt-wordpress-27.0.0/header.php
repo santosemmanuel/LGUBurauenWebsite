@@ -69,19 +69,26 @@
 		}
 
 		.hero-slider-wrapper {
-		position: relative;
-		width: 100%;
+			position: relative;
+			width: 100%;
 		}
 
 		.hero-overlay-content {
-		position: absolute;
-		top: 50%;
-		left: 34%;
-		transform: translate(-50%, -50%);
-		z-index: 10;
-		text-align: left;
-		color: #ffffff;
-		pointer-events: none; /* Allows swiping/dragging the slider behind the text */
+			position: absolute;
+			inset: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			justify-content: center;
+			width: 100%;
+			height: 100%;
+			padding: 0 6%;
+			box-sizing: border-box;
+			z-index: 10;
+			text-align: left;
+			color: #ffffff;
+			background-color: rgba(0, 0, 0, 0.4); /* Optional: adds a semi-transparent background for better text readability */
+			pointer-events: none; /* Allows swiping/dragging the slider behind the text */
 		}
 
 		.hero-btn {
