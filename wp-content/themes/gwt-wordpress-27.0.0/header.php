@@ -225,7 +225,7 @@ Press esc, or click the close the button to close this dialog box.
 					</div>
 
 					<?php if(is_active_sidebar('ear-content-1')): ?>
-						a
+						
 						<div class="<?php echo $ear_content_class ?> columns">
 							<?php do_action( 'before_sidebar' ); ?>
 							<?php dynamic_sidebar( 'ear-content-1' ) ?>
