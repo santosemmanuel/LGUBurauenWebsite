@@ -71,6 +71,7 @@ h6 {
 
 #main-nav {
 	position: relative;
+	z-index: 20;
 	top: auto;
 	left: auto;
 	background: #f7f8fa;
